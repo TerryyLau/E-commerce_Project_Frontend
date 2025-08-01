@@ -27,6 +27,16 @@ export default function LoginContainer() {
     }
   }
 
+  const handleGoogleSignin = async () => {
+    const loginResult =  await FirebaseAuthService.signInWithGoogle()
+
+    if (!loginResult) {
+      setLoginFailed(true);
+    } else {
+      router.history.back();
+    }
+  }
+
 
   return (
     <>
@@ -95,6 +105,7 @@ export default function LoginContainer() {
 
               <div className="d-grid gap-2, mt-3">
                 <Button
+                  onClick={handleGoogleSignin}
                   variant="outline-light"
                   className="rounded-0 p-4 text-black d-flex justify-content-center align-items-center"
                   style={{backgroundColor: "white", fontFamily: "Roboto", border: "2px", borderColor: "lightgrey", borderStyle: "solid"}}>
